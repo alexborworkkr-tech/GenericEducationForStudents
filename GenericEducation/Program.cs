@@ -6,10 +6,10 @@ namespace GenericEducation
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            //Console.WriteLine("Hello, World!");
 
-            Game.Run();
-
+            //Game.Run();
+            Factory.KindEntryPoint();
             Console.ReadLine();
         }
     }
