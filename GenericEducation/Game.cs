@@ -24,43 +24,54 @@ namespace GenericEducation
                 CountryCode = "RU",
             };
 
-            var cars = new List<Car>();
+            var vehicles = new List<HeavyVehichle>();
+            var factory = new Factory();
 
-            var bmwx2 = new Car()
-            {
-                Name = "X2",
-                FuelCapacity = 10,
-                CurrentFuel = 10,
-                GovermentNumber = "AAA123",
-                FuelConsumption = 0.8f,
-                Brand = bmw,
-                Reliability = 90,
-            };
-            cars.Add(bmwx2);
 
-            var bmwM43 = new Car
-            {
-                Name = "M43",
-                FuelCapacity = 12,
-                CurrentFuel = 12,
-                GovermentNumber = "GMO456",
-                FuelConsumption = 0.9f,
-                Brand = bmw,
-                Reliability = 87,
-            };
-            cars.Add(bmwM43);
+            //var bmwx2 = new Car()
+            //{
+            //    Name = "X2",
+            //    FuelCapacity = 10,
+            //    CurrentFuel = 10,
+            //    GovermentNumber = "AAA123",
+            //    FuelConsumption = 0.8f,
+            //    Brand = bmw,
+            //    Reliability = 90,
+            //};
+            //vehicles.Add(bmwx2);
 
-            var VAZ = new Car
-            {
-                Name = "Tabletka",
-                FuelCapacity = 20,
-                CurrentFuel = 20,
-                GovermentNumber = "RUS228",
-                FuelConsumption = 1f,
-                Brand = AutoVAZ,
-                Reliability = 20,
-            };
-            cars.Add(VAZ);
+            //var bmwM43 = new Car
+            //{
+            //    Name = "M43",
+            //    FuelCapacity = 12,
+            //    CurrentFuel = 12,
+            //    GovermentNumber = "GMO456",
+            //    FuelConsumption = 0.9f,
+            //    Brand = bmw,
+            //    Reliability = 87,
+            //};
+            //vehicles.Add(bmwM43);
+
+            var newBMW = factory.Build<BMW_M8>();
+            vehicles.Add(newBMW);
+
+            var f16 = factory.Build<F16>();
+            vehicles.Add(f16);
+
+            var maduroYacht = factory.Build<MaduroYacht>();
+            vehicles.Add(maduroYacht);
+
+            //var VAZ = new Car
+            //{
+            //    Name = "Tabletka",
+            //    FuelCapacity = 20,
+            //    CurrentFuel = 20,
+            //    GovermentNumber = "RUS228",
+            //    FuelConsumption = 1f,
+            //    Brand = AutoVAZ,
+            //    Reliability = 20,
+            //};
+            //vehicles.Add(VAZ);
 
             var rand = new Random();
             int i = 0;
@@ -68,7 +79,7 @@ namespace GenericEducation
             {
                 Console.WriteLine($"Началась иттерация цикла #{i}");
                 int drivingCars = 0;
-                foreach (var car in cars)
+                foreach (var car in vehicles)
                 {
                     int random = rand.Next(0, 100);
                     int temp = 100 - car.Reliability;
@@ -98,9 +109,13 @@ namespace GenericEducation
                 i++;
             }
             Console.WriteLine();
-            Console.WriteLine($"BMW X2 проехала             : {bmwx2.DrivenDistance}");
-            Console.WriteLine($"BMW M43 проехала            : {bmwM43.DrivenDistance}");
-            Console.WriteLine($"AutoVAZ Tabletka проехала   : {VAZ.DrivenDistance}");
+            foreach (var vehicle in vehicles)
+            {
+                Console.WriteLine($"Транспорт {vehicle.Name} преодолел дистанцию {vehicle.DrivenDistance}");
+            }
+            //Console.WriteLine($"BMW X2 проехала             : {bmwx2.DrivenDistance}");
+            //Console.WriteLine($"BMW M43 проехала            : {bmwM43.DrivenDistance}");
+            //Console.WriteLine($"AutoVAZ Tabletka проехала   : {VAZ.DrivenDistance}");
         }
     }
 }

@@ -8,8 +8,8 @@ namespace GenericEducation
         {
             //Console.WriteLine("Hello, World!");
 
-            //Game.Run();
-            Factory.KindEntryPoint();
+            Game.Run();
+            // Factory.KindEntryPoint();
             Console.ReadLine();
         }
     }

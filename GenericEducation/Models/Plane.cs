@@ -4,7 +4,8 @@ using System.Text;
 
 namespace GenericEducation.Models
 {
-    public class Plane
+    public abstract class Plane : HeavyVehichle
     {
+     
     }
 }
