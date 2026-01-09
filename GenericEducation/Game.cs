@@ -28,29 +28,21 @@ namespace GenericEducation
             var factory = new Factory();
 
 
-            //var bmwx2 = new Car()
-            //{
-            //    Name = "X2",
-            //    FuelCapacity = 10,
-            //    CurrentFuel = 10,
-            //    GovermentNumber = "AAA123",
-            //    FuelConsumption = 0.8f,
-            //    Brand = bmw,
-            //    Reliability = 90,
-            //};
-            //vehicles.Add(bmwx2);
 
-            //var bmwM43 = new Car
-            //{
-            //    Name = "M43",
-            //    FuelCapacity = 12,
-            //    CurrentFuel = 12,
-            //    GovermentNumber = "GMO456",
-            //    FuelConsumption = 0.9f,
-            //    Brand = bmw,
-            //    Reliability = 87,
-            //};
-            //vehicles.Add(bmwM43);
+            var bmwx2 = factory.Build<BMW_X2>();
+            vehicles.Add(bmwx2);
+
+            var bmwM43 = new Car
+            {
+                Name = "M43",
+                FuelCapacity = 12,
+                CurrentFuel = 12,
+                GovermentNumber = "GMO456",
+                FuelConsumption = 0.9f,
+                Brand = bmw,
+                Reliability = 87,
+            };
+            vehicles.Add(bmwM43);
 
             var newBMW = factory.Build<BMW_M8>();
             vehicles.Add(newBMW);
